@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Found Clothes | Premium Imported Apparel</title>
+  <meta name="description" content="Tienda online exclusiva de ropa premium importada de EE.UU. Moda exclusiva y streetwear seleccionado para personas de 18 años en adelante.">
+  
+  <!-- Google Fonts: Cinzel for headers, Montserrat for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       1. VARIABLES, RESET & SYSTEM STYLES
+       ========================================== */
+    :root {
+      --bg-primary: #080808;
+      --bg-secondary: #121212;
+      --bg-tertiary: #1a1a1a;
+      --accent-gold: #D4AF37;
+      --accent-gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+      --accent-gold-hover: #E5C060;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0B0B0;
+      --text-muted: #666666;
+      --border-color: #222222;
+      --border-gold: rgba(212, 175, 55, 0.25);
+      --border-gold-focus: rgba(212, 175, 55, 0.7);
+      --shadow-gold: rgba(212, 175, 55, 0.08);
+      --font-serif: 'Cinzel', Georgia, serif;
+      --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --header-height: 80px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-gold) var(--bg-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-gold);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    /* Custom Selection */
+    ::selection {
+      background-color: var(--accent-gold);
+      color: #000;
+    }
+
+    /* ==========================================
+       2. REUSABLE UTILITIES & BUTTONS
+       ========================================== */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold-gradient);
+      color: #000000;
+      border: none;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px var(--shadow-gold);
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      color: #000000;
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 30%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(30deg);
+      transition: none;
+    }
+
+    .btn-gold:hover::after {
+      left: 120%;
+      transition: all 0.6s ease;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-gold);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-gold);
+      color: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px var(--shadow-gold);
+    }
+
+    .gold-text {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .badge-gold {
+      background: var(--accent-gold-gradient);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Section animations */
+    .spa-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+      padding: 60px 0;
+      min-height: calc(100vh - var(--header-height) - 150px); /* header + footer offset */
+    }
+
+    .spa-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       3. NAVIGATION HEADER
+       ========================================== */
+    header {
+      background-color: rgba(8, 8, 8, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
+    }
+
+    header.scrolled {
+      height: 70px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      background: var(--accent-gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold-gradient);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-smooth);
+      padding: 8px;
+    }
+
+    .nav-icon-btn:hover {
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: var(--accent-gold-gradient);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 8px var(--accent-gold);
+    }
+
+    .btn-register-nav {
+      background: transparent;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 8px 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    .btn-register-nav:hover {
+      background: var(--accent-gold);
+      color: #000;
+      box-shadow: 0 4px 10px var(--shadow-gold);
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent-gold);
+      border: 1px dashed var(--border-gold);
+      padding: 6px 12px;
+    }
+
+    /* Mobile Menu Button */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       4. INICIO / HOME VIEW
+       ========================================== */
+    .hero {
+      position: relative;
+      height: 85vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(8, 8, 8, 1)), 
+                  url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1600&auto=format&fit=crop&q=80') no-repeat center center/cover;
+      margin-top: calc(-1 * var(--header-height));
+      padding-top: var(--header-height);
+    }
+
+    .hero-content {
+      max-width: 650px;
+      animation: heroFade 1.2s ease-out;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 15px;
+      display: inline-block;
+      border-left: 2px solid var(--accent-gold);
+      padding-left: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 35px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* Brand Pillars */
+    .brand-pillars {
+      padding: 80px 0;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .pillar-card {
+      text-align: center;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .pillar-icon {
+      font-size: 2.2rem;
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .pillar-desc {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+
+    /* Highlighted banner (18+) */
+    .age-banner {
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                  url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1000&auto=format&fit=crop&q=80') no-repeat center center/cover;
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .age-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    .age-banner-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .age-badge {
+      width: 70px;
+      height: 70px;
+      border: 2px solid var(--accent-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 0 auto 30px auto;
+      background-color: var(--bg-primary);
+      box-shadow: 0 0 15px var(--shadow-gold);
+    }
+
+    .age-banner-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .age-banner-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    /* Featured Section */
+    .featured-preview {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .view-more-container {
+      text-align: center;
+    }
+
+    /* ==========================================
+       5. CATALOG VIEW
+       ========================================== */
+    .catalog-filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 45px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 24px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background-color: rgba(212, 175, 55, 0.05);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    /* Product Card Styling */
+    .product-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px var(--shadow-gold);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      padding-top: 125%; /* 4:5 Aspect Ratio for premium look */
+      overflow: hidden;
+      background-color: #1a1a1a;
+    }
+
+    .product-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.08);
+    }
+
+    .product-overlay-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 10;
+    }
+
+    .product-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      font-weight: 300;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .product-price {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-add-cart {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+      font-size: 0.9rem;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--accent-gold-gradient);
+      color: #000;
+      box-shadow: 0 0 10px var(--accent-gold);
+      transform: scale(1.05);
+    }
+
+    /* ==========================================
+       6. CART DRAWER (RIGHT PANEL)
+       ========================================== */
+    .cart-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .cart-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 100%;
+      max-width: 450px;
+      height: 100vh;
+      background-color: var(--bg-secondary);
+      border-left: 1px solid var(--border-gold);
+      z-index: 201;
+      transition: cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 25px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .cart-close-btn:hover {
+      color: var(--accent-gold);
+      transform: rotate(90deg);
+    }
+
+    .cart-items-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-empty-message {
+      text-align: center;
+      margin-top: 50px;
+      color: var(--text-secondary);
+    }
+
+    .cart-empty-message i {
+      font-size: 3rem;
+      color: var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    /* Cart Item Layout */
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 100px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-item-title {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding-right: 25px;
+    }
+
+    .cart-item-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .cart-item-price {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .cart-qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      width: fit-content;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .qty-btn:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--accent-gold);
+    }
+
+    .qty-value {
+      width: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cart-item-remove {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: var(--transition-smooth);
+    }
+
+    .cart-item-remove:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Cart Footer */
+    .cart-footer {
+      padding: 25px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .cart-summary-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+    }
+
+    .cart-summary-value {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-cart-checkout {
+      width: 100%;
+    }
+
+    /* ==========================================
+       7. CHECKOUT FORM VIEW
+       ========================================== */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .checkout-form-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+    }
+
+    .checkout-step {
+      margin-bottom: 40px;
+    }
+
+    .checkout-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .checkout-step-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkout-step-title i {
+      color: var(--accent-gold);
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+      border-radius: 0;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px var(--shadow-gold);
+    }
+
+    /* Checkout Account Block (Registration during Checkout) */
+    .checkout-auth-badge {
+      background-color: rgba(212, 175, 55, 0.05);
+      border: 1px dashed var(--border-gold);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .checkout-auth-badge.logged-in {
+      border-style: solid;
+      background-color: rgba(212, 175, 55, 0.02);
+    }
+
+    /* Interactive Credit Card Card Widget */
+    .credit-card-wrapper {
+      margin-bottom: 30px;
+    }
+
+    .credit-card-container {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 350px;
+      height: 200px;
+      margin: 0 auto 30px auto;
+    }
+
+    .credit-card-widget {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .credit-card-widget.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-gold);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #181818 0%, #0c0c0c 100%);
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #0c0c0c 0%, #181818 100%);
+      transform: rotateY(180deg);
+      padding: 20px 0; /* strip layout */
+    }
+
+    /* Front side styling */
+    .card-chip {
+      width: 40px;
+      height: 30px;
+      background: linear-gradient(135deg, #e5c060 0%, #aa7c11 100%);
+      border-radius: 4px;
+    }
+
+    .card-brand {
+      align-self: flex-end;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .card-number-display {
+      font-family: monospace;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      color: var(--text-primary);
+      text-shadow: 1px 1px 2px #000;
+      margin: 10px 0;
+    }
+
+    .card-details-row {
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+    }
+
+    .card-label {
+      font-size: 0.55rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .card-value {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Back side styling */
+    .card-magnetic-strip {
+      width: 100%;
+      height: 40px;
+      background-color: #000;
+      margin-top: 10px;
+    }
+
+    .card-signature-area {
+      padding: 0 24px;
+      margin-top: 15px;
+    }
+
+    .card-signature-bar {
+      background-color: #fff;
+      height: 35px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 15px;
+      color: #000;
+      font-weight: 600;
+      font-family: monospace;
+      letter-spacing: 2px;
+    }
+
+    .card-back-branding {
+      padding: 0 24px;
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-align: right;
+    }
+
+    /* Checkout Order Summary (Right Panel) */
+    .checkout-summary-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 30px;
+      position: sticky;
+      top: 110px;
+    }
+
+    .checkout-summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .checkout-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 25px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .checkout-item-mini {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .checkout-item-mini-info {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .checkout-item-mini-img {
+      width: 45px;
+      height: 55px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+    }
+
+    .checkout-item-mini-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .checkout-item-mini-qty {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-item-mini-price {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .checkout-pricing-block {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .checkout-price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-price-row.total-row {
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .checkout-terms-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* ==========================================
+       8. CONFIRMATION VIEW
+       ========================================== */
+    .confirmation-wrap {
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: center;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-gold);
+      padding: 50px 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .success-icon-container {
+      width: 90px;
+      height: 90px;
+      border: 2px solid var(--accent-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px auto;
+      font-size: 2.5rem;
+      color: var(--accent-gold);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+      animation: pulseGold 2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    .confirmation-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .confirmation-msg {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 35px;
+      font-weight: 300;
+    }
+
+    .confirmation-details-box {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      padding: 25px;
+      text-align: left;
+      margin-bottom: 40px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .detail-row:last-child {
+      margin-bottom: 0;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 12px;
+    }
+
+    .detail-label {
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-value {
+      font-weight: 600;
+    }
+
+    .detail-value.gold {
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================
+       9. REGISTRATION MODAL
+       ========================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-wrapper {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-gold);
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+      transform: scale(0.9);
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.active .modal-wrapper {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      z-index: 10;
+    }
+
+    .modal-close-btn:hover {
+      color: var(--accent-gold);
+      transform: rotate(90deg);
+    }
+
+    .modal-header-banner {
+      height: 120px;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(18, 18, 18, 1)), 
+                  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&auto=format&fit=crop&q=80') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .modal-body {
+      padding: 35px;
+    }
+
+    .modal-tagline {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 300;
+    }
+
+    .modal-checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      text-transform: none;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    .modal-checkbox-label input {
+      margin-top: 3px;
+      accent-color: var(--accent-gold);
+    }
+
+    /* ==========================================
+       10. SYSTEM TOAST NOTIFICATIONS
+       ========================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-gold);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      padding: 15px 25px;
+      min-width: 280px;
+      max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      pointer-events: auto;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast i {
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+    }
+
+    .toast-message {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       11. FOOTER SECTION
+       ========================================== */
+    footer {
+      background-color: #050505;
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 30px 0;
+      color: var(--text-secondary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-btn {
+      width: 35px;
+      height: 35px;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+      padding-left: 5px;
+    }
+
+    .footer-info-item {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-info-item i {
+      color: var(--accent-gold);
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.75rem;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================
+       12. RESPONSIVE DESIGN (MEDIA QUERIES)
+       ========================================== */
+    @media (max-width: 1024px) {
+      .featured-grid,
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .checkout-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .checkout-summary-container {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        gap: 40px;
+        transition: var(--transition-smooth);
+        z-index: 90;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .nav-links.mobile-active {
+        left: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .featured-grid,
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .checkout-form-container {
+        padding: 25px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .featured-grid,
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .btn-gold, .btn-outline {
+        padding: 12px 20px;
+        font-size: 0.75rem;
+      }
+      .modal-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVIGATION HEADER
+       ========================================== -->
+  <header id="main-header">
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="#" class="logo" onclick="goToSection('home'); return false;">
+        FOUND<span>CLOTHES</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navbar-links">
+          <li><a href="#" class="nav-link active" id="link-home" onclick="goToSection('home'); return false;">Inicio</a></li>
+          <li><a href="#" class="nav-link" id="link-catalog" onclick="goToSection('catalog'); return false;">Catálogo</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="user-nav-wrapper">
+          <button class="btn-register-nav" onclick="openRegisterModal()">Unirse VIP</button>
+        </div>
+        <button class="nav-icon-btn" onclick="toggleCart()" aria-label="Open cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       1. INICIO / HOME SECTION
+       ========================================== -->
+  <section id="section-home" class="spa-section active">
+    <!-- Hero Banner -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tagline">USA Imports • Premium Curated</span>
+          <h1 class="hero-title">Estilo Sin Fronteras</h1>
+          <p class="hero-desc">Descubre prendas de marcas premium importadas directamente de Estados Unidos. Colecciones exclusivas y limitadas para quienes valoran la elegancia, calidad y autenticidad urbana.</p>
+          <div style="display: flex; gap: 15px;">
+            <a href="#" class="btn-gold" onclick="goToSection('catalog'); return false;">Explorar Colección</a>
+            <a href="#" class="btn-outline" onclick="openRegisterModal(); return false;">Club VIP</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Pillars -->
+    <div class="brand-pillars">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-plane-import"></i></div>
+            <h3 class="pillar-title">100% Importado</h3>
+            <p class="pillar-desc">Cada prenda es seleccionada en tiendas premium de EE.UU. y traída exclusivamente para ti.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
+            <h3 class="pillar-title">Calidad Premium</h3>
+            <p class="pillar-desc">Cuidado en costuras, materiales nobles y la exclusividad que solo el mercado americano ofrece.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-clock"></i></div>
+            <h3 class="pillar-title">Stock Limitado</h3>
+            <p class="pillar-desc">No repetimos modelos en masa. Traemos pocas unidades para mantener la exclusividad de tu estilo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Preview Section -->
+    <div class="featured-preview">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Exclusivos de la Semana</span>
+          <h2 class="section-title">Destacados de Temporada</h2>
+        </div>
+        
+        <div class="featured-grid" id="featured-products-container">
+          <!-- Populated by Javascript -->
+        </div>
+
+        <div class="view-more-container">
+          <a href="#" class="btn-outline" onclick="goToSection('catalog'); return false;">Ver Todo el Catálogo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Age Warning / Highlighted Banner -->
+    <div class="age-banner">
+      <div class="container">
+        <div class="age-banner-content">
+          <div class="age-badge">18+</div>
+          <h2 class="age-banner-title">Acceso Restringido a Adultos</h2>
+          <p class="age-banner-desc">Found Clothes está dirigido exclusivamente a personas de 18 años en adelante. Nuestras colecciones de streetwear premium e importación selecta están diseñadas para un público adulto que busca exclusividad y un toque sofisticado y maduro en su vestimenta.</p>
+          <a href="#" class="btn-gold" onclick="goToSection('catalog'); return false;">Entrar al Catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       2. CATALOG SECTION
+       ========================================== -->
+  <section id="section-catalog" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Colección Importada</span>
+        <h2 class="section-title">Catálogo Completo</h2>
+      </div>
+
+      <!-- Categories filters -->
+      <div class="catalog-filters">
+        <button class="filter-btn active" onclick="filterCatalog('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterCatalog('jackets', this)">Jackets & Abrigos</button>
+        <button class="filter-btn" onclick="filterCatalog('hoodies', this)">Hoodies & Sweaters</button>
+        <button class="filter-btn" onclick="filterCatalog('tees', this)">T-Shirts</button>
+        <button class="filter-btn" onclick="filterCatalog('accessories', this)">Accesorios</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="catalog-products-container">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. FORM / CHECKOUT SECTION
+       ========================================== -->
+  <section id="section-checkout" class="spa-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Finalizar Pedido</span>
+        <h2 class="section-title">Proceso de Pago</h2>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Forms Left Column -->
+        <div class="checkout-form-container">
+          <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)">
+            
+            <!-- Step 1: Account (Conditional registration if not logged in) -->
+            <div class="checkout-step" id="checkout-account-step">
+              <h3 class="checkout-step-title"><i class="fa-solid fa-user-lock"></i> 1. Cuenta Club VIP</h3>
+              
+              <!-- If logged in: will show status. If not, will show simple sign-up fields -->
+              <div id="checkout-auth-area">
+                <div class="checkout-auth-badge">
+                  <p style="font-size: 0.85rem; margin-bottom: 12px;">Para realizar tu orden premium, regístrate rápidamente en nuestro Club VIP. Obtendrás soporte y seguimiento internacional.</p>
+                  <button type="button" class="btn-outline" style="padding: 10px 20px; font-size: 0.75rem;" onclick="openRegisterModal()">Registrarse / Iniciar Sesión</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Shipping details -->
+            <div class="checkout-step">
+              <h3 class="checkout-step-title"><i class="fa-solid fa-truck-fast"></i> 2. Dirección de Envío</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="shipping-name">Nombre Completo *</label>
+                  <input type="text" id="shipping-name" class="form-control" placeholder="Ej: Carlos Silva" required>
+                </div>
+                <div class="form-group">
+                  <label for="shipping-phone">Teléfono / Celular *</label>
+                  <input type="tel" id="shipping-phone" class="form-control" placeholder="Ej: +54 9 11 5555 5555" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="shipping-address">Dirección *</label>
+                <input type="text" id="shipping-address" class="form-control" placeholder="Calle, número, departamento/piso" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="shipping-city">Ciudad *</label>
+                  <input type="text" id="shipping-city" class="form-control" placeholder="Ciudad" required>
+                </div>
+                <div class="form-group">
+                  <label for="shipping-zip">Código Postal *</label>
+                  <input type="text" id="shipping-zip" class="form-control" placeholder="Ej: 1425" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment details with interactive card preview -->
+            <div class="checkout-step">
+              <h3 class="checkout-step-title"><i class="fa-solid fa-credit-card"></i> 3. Detalles de Pago (Simulado)</h3>
+              
+              <!-- 3D Card Widget Container -->
+              <div class="credit-card-wrapper">
+                <div class="credit-card-container">
+                  <div class="credit-card-widget" id="card-widget">
+                    <!-- Front -->
+                    <div class="card-front">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="card-chip"></div>
+                        <div class="card-brand">FOUND PREMIUM</div>
+                      </div>
+                      <div class="card-number-display" id="card-display-number">•••• •••• •••• ••••</div>
+                      <div class="card-details-row">
+                        <div>
+                          <div class="card-label">Titular</div>
+                          <div class="card-value" id="card-display-name">TU NOMBRE AQUÍ</div>
+                        </div>
+                        <div>
+                          <div class="card-label">Vence</div>
+                          <div class="card-value" id="card-display-expiry">MM/AA</div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Back -->
+                    <div class="card-back">
+                      <div class="card-magnetic-strip"></div>
+                      <div class="card-signature-area">
+                        <div class="card-label" style="text-align: right; margin-right: 5px;">CVV</div>
+                        <div class="card-signature-bar" id="card-display-cvv">•••</div>
+                      </div>
+                      <div class="card-back-branding">FOUND CLOTHES IMPORTS</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Inputs -->
+              <div class="form-group">
+                <label for="card-number">Número de Tarjeta *</label>
+                <input type="text" id="card-number" class="form-control" maxlength="19" placeholder="4000 1234 5678 9010" required>
+              </div>
+
+              <div class="form-group">
+                <label for="card-name">Nombre en la Tarjeta *</label>
+                <input type="text" id="card-name" class="form-control" placeholder="Ej: CARLOS SILVA" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="card-expiry">Fecha de Vencimiento *</label>
+                  <input type="text" id="card-expiry" class="form-control" maxlength="5" placeholder="MM/AA" required>
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">Código de Seguridad (CVV) *</label>
+                  <input type="password" id="card-cvv" class="form-control" maxlength="4" placeholder="123" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Action -->
+            <button type="submit" class="btn-gold btn-cart-checkout" style="margin-top: 20px;">Confirmar Orden Premium</button>
+            <p class="checkout-terms-note">Al hacer clic en "Confirmar Orden Premium", aceptas nuestras políticas de importación y envío de aduanas.</p>
+          </form>
+        </div>
+
+        <!-- Summary Right Column -->
+        <div class="checkout-summary-container">
+          <h3 class="checkout-summary-title">Resumen del Pedido</h3>
+          
+          <div class="checkout-items-list" id="checkout-items-container">
+            <!-- Dynamic checkout items list -->
+          </div>
+
+          <div class="checkout-pricing-block">
+            <div class="checkout-price-row">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal">$0.00</span>
+            </div>
+            <div class="checkout-price-row">
+              <span>Envío Internacional (USA - Local)</span>
+              <span id="checkout-shipping">$0.00</span>
+            </div>
+            <div class="checkout-price-row">
+              <span>Impuestos de Importación</span>
+              <span id="checkout-tax">$0.00</span>
+            </div>
+            <div class="checkout-price-row total-row">
+              <span>Total Final</span>
+              <span id="checkout-total">$0.00</span>
+            </div>
+          </div>
+
+          <div style="background-color: var(--bg-primary); padding: 15px; border: 1px solid var(--border-color); font-size: 0.75rem;">
+            <p class="gold-text" style="font-weight: 700; margin-bottom: 5px;"><i class="fa-solid fa-shield-halved"></i> Garantía de Envío Asegurado</p>
+            <p style="color: var(--text-secondary);">Tu pedido incluye seguro completo en tránsito desde nuestro centro de despacho en Miami, FL hasta tu domicilio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. CONFIRMATION SECTION
+       ========================================== -->
+  <section id="section-confirmation" class="spa-section">
+    <div class="container">
+      <div class="confirmation-wrap">
+        <div class="success-icon-container">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="confirmation-title">¡Compra Confirmada!</h2>
+        <p class="confirmation-msg">Tu orden ha sido procesada con éxito. Hemos enviado un correo con el recibo de compra y el desglose de importación.</p>
+
+        <div class="confirmation-details-box">
+          <div class="detail-row">
+            <span class="detail-label">Nro de Seguimiento:</span>
+            <span class="detail-value gold" id="confirm-tracking-id">FC-00000-USA</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Cliente VIP:</span>
+            <span class="detail-value" id="confirm-user-name">Invitado</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Fecha de Orden:</span>
+            <span class="detail-value" id="confirm-date">21/07/2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Método de Envío:</span>
+            <span class="detail-value">USA Premium Express (10-15 días hábiles)</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Total Cobrado:</span>
+            <span class="detail-value gold" id="confirm-amount">$0.00</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center;">
+          <button class="btn-gold" onclick="goToSection('catalog')">Seguir Explorando</button>
+          <button class="btn-outline" onclick="goToSection('home')">Volver al Inicio</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CART DRAWER (SLIDE OUT PANEL)
+       ========================================== -->
+  <div class="cart-drawer-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-header-title">
+        <i class="fa-solid fa-bag-shopping gold-text"></i> Carrito de Compras
+      </h3>
+      <button class="cart-close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+
+    <!-- Items list -->
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Generated by JS -->
+    </div>
+
+    <!-- Footer -->
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span class="cart-summary-label">Subtotal de Compra:</span>
+        <span class="cart-summary-value" id="cart-subtotal-value">$0.00</span>
+      </div>
+      <button class="btn-gold btn-cart-checkout" onclick="proceedToCheckout()">Proceder al Pago</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       REGISTRATION MODAL
+       ========================================== */ -->
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" onclick="closeRegisterModal()">&times;</button>
+      
+      <div class="modal-header-banner">
+        <h3 class="modal-header-title">Club VIP Found</h3>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-tagline">Acceso exclusivo a prendas limitadas, descuentos en importación de EE.UU. y seguimiento VIP en aduanas.</p>
+        
+        <form id="register-form" onsubmit="handleRegistrationSubmit(event)">
+          <div class="form-group">
+            <label for="reg-name">Nombre Completo *</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Ej: Carlos Silva" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Correo Electrónico *</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="carlos@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Contraseña *</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Mínimo 6 caracteres" minlength="6" required>
+          </div>
+
+          <div class="form-group" style="margin-top: 25px;">
+            <label class="modal-checkbox-label">
+              <input type="checkbox" id="reg-age-confirm" required>
+              <span>Confirmo que tengo 18 años o más y acepto los términos de compra y envíos internacionales de ropa premium.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; margin-top: 15px;">Registrarse e Iniciar Sesión</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container for dynamic system notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div>
+          <h4 class="footer-brand-title">FOUND CLOTHES</h4>
+          <p class="footer-brand-desc">Importadores directos de colecciones exclusivas de ropa americana. Moda urbana, alta costura y calzado seleccionado con estándares de calidad premium.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+
+        <!-- Links Navigation -->
+        <div>
+          <h4 class="footer-col-title">Secciones</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="goToSection('home'); return false;">Inicio</a></li>
+            <li><a href="#" onclick="goToSection('catalog'); return false;">Catálogo</a></li>
+            <li><a href="#" onclick="openRegisterModal(); return false;">Club VIP</a></li>
+            <li><a href="#" onclick="toggleCart(); return false;">Carrito de Compras</a></li>
+          </ul>
+        </div>
+
+        <!-- Import Policies links -->
+        <div>
+          <h4 class="footer-col-title">Importación</h4>
+          <ul class="footer-links">
+            <li><a href="#">Tiempos de Envío (USA)</a></li>
+            <li><a href="#">Trámites de Aduana</a></li>
+            <li><a href="#">Tabla de Tallas USA-Local</a></li>
+            <li><a href="#">Garantía y Devoluciones</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Warehouse Details -->
+        <div>
+          <h4 class="footer-col-title">Oficinas</h4>
+          <div class="footer-info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Logistics Hub: 8350 NW 68th St, Miami, FL 33166, USA</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>+1 (305) 555-0192</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>support@foundclothes.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal footer lines -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Found Clothes LLC. Todos los derechos reservados.
+        </div>
+        <div style="margin-top: 5px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+          <span class="badge-gold" style="font-size: 0.65rem; padding: 2px 5px;">Colección 18+</span>
+          <span>Venta dirigida únicamente a mayores de edad.</span>
+        </div>
+        <div class="footer-legal-links">
+          <a href="#">Términos y Condiciones</a>
+          <a href="#">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT SPA ENGINE & CART CONTROLLER
+       ========================================== -->
+  <script>
+    /* ==========================================
+       1. INITIAL CLOTHES DATABASE
+       ========================================== */
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Brooklyn Leather Bomber",
+        category: "jackets",
+        price: 280.00,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80",
+        description: "Chaqueta bomber premium en cuero genuino importada de NY. Corte holgado con forro satinado y cierres de metal reforzados.",
+        tags: ["limited", "usa import"]
+      },
+      {
+        id: 2,
+        title: "Los Angeles Vintage Hoodie",
+        category: "hoodies",
+        price: 140.00,
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80",
+        description: "Hoodie de algodón pesado de 450 GSM con teñido vintage desgastado. Cómodo, holgado e ideal para la temporada otoño-invierno.",
+        tags: ["best seller"]
+      },
+      {
+        id: 3,
+        title: "Fifth Avenue Pima Tee",
+        category: "tees",
+        price: 75.00,
+        image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&auto=format&fit=crop&q=80",
+        description: "Remera confeccionada en algodón Pima americano de fibra larga. Ultra suave, corte regular premium que se ajusta de manera impecable.",
+        tags: ["essentials"]
+      },
+      {
+        id: 4,
+        title: "SoHo Golden Sunglasses",
+        category: "accessories",
+        price: 110.00,
+        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80",
+        description: "Gafas de sol de acetato negro pulido a mano, bisagras con triple baño de oro y cristales polarizados con protección UV400 total.",
+        tags: ["premium design"]
+      },
+      {
+        id: 5,
+        title: "Boston Varsity Heritage",
+        category: "jackets",
+        price: 320.00,
+        image: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=600&auto=format&fit=crop&q=80",
+        description: "Chaqueta universitaria de lana virgen con mangas de cuero granulado. Bordados de alta densidad al estilo clásico universitario de Boston.",
+        tags: ["limited edition"]
+      },
+      {
+        id: 6,
+        title: "Miami Denim Distressed",
+        category: "jackets",
+        price: 190.00,
+        image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&auto=format&fit=crop&q=80",
+        description: "Chaqueta denim desgastada hecha con mezclilla premium de algodón crudo importado de EE.UU. Botonera metálica dorada.",
+        tags: ["imported"]
+      },
+      {
+        id: 7,
+        title: "Oregon Trail Canvas Cap",
+        category: "accessories",
+        price: 65.00,
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&auto=format&fit=crop&q=80",
+        description: "Gorra de lona de algodón lavado resistente con hebilla de bronce grabada en la correa trasera. Inspirada en la estética montañesa americana.",
+        tags: ["new arrival"]
+      },
+      {
+        id: 8,
+        title: "Manhattan Cashmere Knit",
+        category: "hoodies",
+        price: 220.00,
+        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80",
+        description: "Suéter de cuello redondo tejido con mezcla fina de lana merino y cachemira italiana de alta costura. Exquisito al tacto.",
+        tags: ["luxury knit"]
+      }
+    ];
+
+    /* ==========================================
+       2. APPLICATION STATE
+       ========================================== */
+    let state = {
+      cart: [],
+      user: null, // Holds VIP User registration details if registered
+      activeSection: "home",
+      currentCatalogFilter: "all"
+    };
+
+    /* ==========================================
+       3. SPA ROUTING & NAVIGATION
+       ========================================== */
+    function goToSection(sectionId) {
+      // Close mobile navigation menu if open
+      document.getElementById("navbar-links").classList.remove("mobile-active");
+
+      // Set section states
+      state.activeSection = sectionId;
+
+      // Update active nav-link highlighting
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+      });
+      const activeLink = document.getElementById(`link-${sectionId}`);
+      if (activeLink) activeLink.classList.add('active');
+
+      // Transitions
+      document.querySelectorAll(".spa-section").forEach(section => {
+        section.classList.remove("active");
+        section.style.display = "none";
+      });
+
+      const activeSectionEl = document.getElementById(`section-${sectionId}`);
+      if (activeSectionEl) {
+        activeSectionEl.style.display = "block";
+        // Force layout reflow before starting animation
+        activeSectionEl.offsetHeight;
+        activeSectionEl.classList.add("active");
+      }
+
+      // Smooth scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll header styling
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
+
+    // Mobile Navbar toggle
+    document.getElementById("menu-toggle-btn").addEventListener("click", () => {
+      document.getElementById("navbar-links").classList.toggle("mobile-active");
+    });
+
+    /* ==========================================
+       4. NOTIFICATION SYSTEM (TOAST)
+       ========================================== */
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `toast`;
+      
+      const icon = type === "success" ? "fa-circle-check" : "fa-circle-exclamation";
+      toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <div class="toast-message">${message}</div>
+      `;
+
+      container.appendChild(toast);
+      
+      // Trigger animation frame
+      setTimeout(() => {
+        toast.classList.add("show");
+      }, 50);
+
+      // Remove after 3.5s
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => {
+          toast.remove();
+        }, 400);
+      }, 3500);
+    }
+
+    /* ==========================================
+       5. VIP USER REGISTRATION FLOW
+       ========================================== */
+    const registerModal = document.getElementById("register-modal");
+
+    function openRegisterModal() {
+      registerModal.classList.add("active");
+    }
+
+    function closeRegisterModal() {
+      registerModal.classList.remove("active");
+    }
+
+    function handleRegistrationSubmit(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const password = document.getElementById("reg-password").value;
+      const ageConfirm = document.getElementById("reg-age-confirm").checked;
+
+      if (!ageConfirm) {
+        showToast("Debes confirmar que eres mayor de 18 años para comprar.", "warning");
+        return;
+      }
+
+      // Save user state
+      state.user = { name, email, password };
+      
+      // Update local storage
+      localStorage.setItem("found_vip_user", JSON.stringify(state.user));
+
+      // Update UI components
+      updateUserAuthUI();
+      closeRegisterModal();
+      showToast(`¡Bienvenido al Club VIP, ${name}! Disfruta de envíos premium.`, "success");
+
+      // Reset form fields
+      document.getElementById("register-form").reset();
+    }
+
+    function updateUserAuthUI() {
+      const wrapper = document.getElementById("user-nav-wrapper");
+      const checkoutAuthArea = document.getElementById("checkout-auth-area");
+
+      if (state.user) {
+        // Navbar Profile Banner
+        wrapper.innerHTML = `
+          <div class="user-profile-badge">
+            <i class="fa-solid fa-crown gold-text"></i> ${state.user.name.split(' ')[0]}
+          </div>
+        `;
+
+        // Checkout auth status banner
+        if (checkoutAuthArea) {
+          checkoutAuthArea.innerHTML = `
+            <div class="checkout-auth-badge logged-in">
+              <p style="font-size: 0.85rem;"><i class="fa-solid fa-check gold-text"></i> Cuenta VIP vinculada: <strong class="gold-text">${state.user.name}</strong> (${state.user.email})</p>
+              <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 5px;">Tu cuenta VIP tiene envío internacional prioritario y tasas de aduana preferenciales.</p>
+            </div>
+          `;
+        }
+
+        // Fill name in checkout form automatically
+        const checkoutNameInput = document.getElementById("shipping-name");
+        if (checkoutNameInput && !checkoutNameInput.value) {
+          checkoutNameInput.value = state.user.name;
+        }
+      } else {
+        // Standard CTA
+        wrapper.innerHTML = `
+          <button class="btn-register-nav" onclick="openRegisterModal()">Unirse VIP</button>
+        `;
+
+        if (checkoutAuthArea) {
+          checkoutAuthArea.innerHTML = `
+            <div class="checkout-auth-badge">
+              <p style="font-size: 0.85rem; margin-bottom: 12px;">Para realizar tu orden premium, regístrate rápidamente en nuestro Club VIP. Obtendrás soporte y seguimiento internacional.</p>
+              <button type="button" class="btn-outline" style="padding: 10px 20px; font-size: 0.75rem;" onclick="openRegisterModal()">Registrarse / Iniciar Sesión</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Auto-load user session if stored
+    function loadSavedSession() {
+      const stored = localStorage.getItem("found_vip_user");
+      if (stored) {
+        try {
+          state.user = JSON.parse(stored);
+          updateUserAuthUI();
+        } catch (e) {
+          console.error("Error loading user session.", e);
+        }
+      }
+    }
+
+    /* ==========================================
+       6. RENDER DATA (CATALOG & HOMEPAGE)
+       ========================================== */
+    function renderProductGrid(products, containerId, limit = null) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = "";
+      
+      const displayList = limit ? products.slice(0, limit) : products;
+
+      if (displayList.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 40px 0;">No se encontraron productos en esta categoría.</p>`;
+        return;
+      }
+
+      displayList.forEach(product => {
+        const tagsHtml = product.tags.map(t => `<span class="badge-gold">${t}</span>`).join(" ");
+        
+        const cardHtml = `
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img class="product-img" src="${product.image}" alt="${product.title}" loading="lazy">
+              <div class="product-overlay-tag">
+                ${tagsHtml}
+              </div>
+            </div>
+            <div class="product-content">
+              <span class="product-category">${product.category}</span>
+              <h3 class="product-title" title="${product.title}">${product.title}</h3>
+              <p class="product-desc">${product.description}</p>
+              <div class="product-footer">
+                <span class="product-price">$${product.price.toFixed(2)}</span>
+                <button class="btn-add-cart" onclick="addToCart(${product.id})" aria-label="Añadir ${product.title} al carrito">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML("beforeend", cardHtml);
+      });
+    }
+
+    function filterCatalog(category, buttonEl) {
+      // Toggle active states on filter buttons
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      buttonEl.classList.add("active");
+
+      state.currentCatalogFilter = category;
+
+      if (category === "all") {
+        renderProductGrid(PRODUCTS, "catalog-products-container");
+      } else {
+        const filtered = PRODUCTS.filter(p => p.category === category);
+        renderProductGrid(filtered, "catalog-products-container");
+      }
+    }
+
+    /* ==========================================
+       7. CART & DRAWER CONTROLLER
+       ========================================== */
+    function toggleCart() {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("cart-overlay");
+      
+      drawer.classList.toggle("active");
+      overlay.classList.toggle("active");
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existingItem = state.cart.find(item => item.product.id === productId);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        state.cart.push({ product, quantity: 1 });
+      }
+
+      updateCartState();
+      renderCart();
+      showToast(`"${product.title}" agregado al carrito.`);
+    }
+
+    function updateQuantity(productId, amount) {
+      const cartItem = state.cart.find(item => item.product.id === productId);
+      if (!cartItem) return;
+
+      cartItem.quantity += amount;
+
+      if (cartItem.quantity <= 0) {
+        removeFromCart(productId);
+      } else {
+        updateCartState();
+        renderCart();
+      }
+    }
+
+    function removeFromCart(productId) {
+      const index = state.cart.findIndex(item => item.product.id === productId);
+      if (index === -1) return;
+
+      const itemTitle = state.cart[index].product.title;
+      state.cart.splice(index, 1);
+      
+      updateCartState();
+      renderCart();
+      showToast(`"${itemTitle}" removido del carrito.`, "warning");
+    }
+
+    function updateCartState() {
+      // Update badge counts
+      const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById("cart-badge-count").textContent = totalCount;
+      
+      // Save cart state (bonus details preservation)
+      localStorage.setItem("found_cart", JSON.stringify(state.cart));
+    }
+
+    function renderCart() {
+      const itemsContainer = document.getElementById("cart-items-list");
+      const subtotalEl = document.getElementById("cart-subtotal-value");
+      
+      itemsContainer.innerHTML = "";
+
+      if (state.cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="cart-empty-message">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <p>Tu bolsa de compras está vacía</p>
+            <button class="btn-outline" style="margin-top: 25px; padding: 10px 20px; font-size: 0.75rem;" onclick="toggleCart(); goToSection('catalog');">Ver Colecciones</button>
+          </div>
+        `;
+        subtotalEl.textContent = "$0.00";
+        return;
+      }
+
+      let subtotal = 0;
+
+      state.cart.forEach(item => {
+        const itemTotal = item.product.price * item.quantity;
+        subtotal += itemTotal;
+
+        const itemHtml = `
+          <div class="cart-item">
+            <img class="cart-item-img" src="${item.product.image}" alt="${item.product.title}">
+            <div class="cart-item-info">
+              <div>
+                <h4 class="cart-item-title">${item.product.title}</h4>
+                <span class="cart-item-desc">Importado de EE.UU.</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div class="cart-qty-control">
+                  <button class="qty-btn" onclick="updateQuantity(${item.product.id}, -1)">-</button>
+                  <span class="qty-value">${item.quantity}</span>
+                  <button class="qty-btn" onclick="updateQuantity(${item.product.id}, 1)">+</button>
+                </div>
+                <span class="cart-item-price">$${itemTotal.toFixed(2)}</span>
+              </div>
+            </div>
+            <button class="cart-item-remove" onclick="removeFromCart(${item.product.id})" aria-label="Eliminar item">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+        itemsContainer.insertAdjacentHTML("beforeend", itemHtml);
+      });
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    function loadSavedCart() {
+      const stored = localStorage.getItem("found_cart");
+      if (stored) {
+        try {
+          state.cart = JSON.parse(stored);
+          updateCartState();
+        } catch (e) {
+          console.error("Error loading cart state.", e);
+        }
+      }
+    }
+
+    function proceedToCheckout() {
+      if (state.cart.length === 0) {
+        showToast("Añade al menos un producto para proceder al pago.", "warning");
+        return;
+      }
+      toggleCart();
+      goToSection("checkout");
+      renderCheckoutSummary();
+    }
+
+    /* ==========================================
+       8. CHECKOUT VIEW CONTROLLER
+       ========================================== */
+    function renderCheckoutSummary() {
+      const itemsContainer = document.getElementById("checkout-items-container");
+      if (!itemsContainer) return;
+
+      itemsContainer.innerHTML = "";
+
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        const itemTotal = item.product.price * item.quantity;
+        subtotal += itemTotal;
+
+        const itemHtml = `
+          <div class="checkout-item-mini">
+            <div class="checkout-item-mini-info">
+              <img class="checkout-item-mini-img" src="${item.product.image}" alt="${item.product.title}">
+              <div>
+                <h4 class="checkout-item-mini-title">${item.product.title}</h4>
+                <span class="checkout-item-mini-qty">Cant: ${item.quantity}</span>
+              </div>
+            </div>
+            <span class="checkout-item-mini-price">$${itemTotal.toFixed(2)}</span>
+          </div>
+        `;
+        itemsContainer.insertAdjacentHTML("beforeend", itemHtml);
+      });
+
+      // Calculate taxes & shipping
+      // Shipping is free if subtotal > 200, else 15 USD
+      const shipping = subtotal > 200 ? 0 : 15.00;
+      // Tax: standard 10% import tariff simulation
+      const tax = subtotal * 0.10;
+      const grandTotal = subtotal + shipping + tax;
+
+      document.getElementById("checkout-subtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("checkout-shipping").textContent = shipping === 0 ? "GRATIS" : `$${shipping.toFixed(2)}`;
+      document.getElementById("checkout-tax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("checkout-total").textContent = `$${grandTotal.toFixed(2)}`;
+    }
+
+    /* ==========================================
+       9. CREDIT CARD SIMULATOR WIDGET INTERACTION
+       ========================================== */
+    const cardWidget = document.getElementById("card-widget");
+    const cardNumberInput = document.getElementById("card-number");
+    const cardNameInput = document.getElementById("card-name");
+    const cardExpiryInput = document.getElementById("card-expiry");
+    const cardCvvInput = document.getElementById("card-cvv");
+
+    // Display fields on card mockup
+    const cardDisplayNumber = document.getElementById("card-display-number");
+    const cardDisplayName = document.getElementById("card-display-name");
+    const cardDisplayExpiry = document.getElementById("card-display-expiry");
+    const cardDisplayCvv = document.getElementById("card-display-cvv");
+
+    // Input masks & Sync events
+    cardNumberInput.addEventListener("input", (e) => {
+      // Strip letters, group in 4s
+      let val = e.target.value.replace(/\D/g, "");
+      let formattedVal = "";
+      
+      for (let i = 0; i < val.length; i++) {
+        if (i > 0 && i % 4 === 0) {
+          formattedVal += " ";
+        }
+        formattedVal += val[i];
+      }
+      e.target.value = formattedVal;
+      
+      // Update display mockup
+      cardDisplayNumber.textContent = formattedVal || "•••• •••• •••• ••••";
+    });
+
+    cardNameInput.addEventListener("input", (e) => {
+      let val = e.target.value.toUpperCase();
+      cardDisplayName.textContent = val || "TU NOMBRE AQUÍ";
+    });
+
+    cardExpiryInput.addEventListener("input", (e) => {
+      // Strip letters, add slash
+      let val = e.target.value.replace(/\D/g, "");
+      if (val.length > 2) {
+        val = val.substring(0, 2) + "/" + val.substring(2, 4);
+      }
+      e.target.value = val;
+      cardDisplayExpiry.textContent = val || "MM/AA";
+    });
+
+    cardCvvInput.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/\D/g, "");
+      e.target.value = val;
+      cardDisplayCvv.textContent = "•".repeat(val.length) || "•••";
+    });
+
+    // Flipping animations on focus
+    cardCvvInput.addEventListener("focus", () => {
+      cardWidget.classList.add("flipped");
+    });
+
+    cardCvvInput.addEventListener("blur", () => {
+      cardWidget.classList.remove("flipped");
+    });
+
+    /* ==========================================
+       10. FORM SUBMISSION & MOCK PURCHASE
+       ========================================== */
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+
+      if (state.cart.length === 0) {
+        showToast("Tu carrito está vacío. Agrega prendas para comprar.", "warning");
+        return;
+      }
+
+      // Check registration
+      if (!state.user) {
+        showToast("Por favor regístrate en nuestro Club VIP antes de realizar tu compra.", "warning");
+        openRegisterModal();
+        return;
+      }
+
+      // Read final total
+      const orderTotalText = document.getElementById("checkout-total").textContent;
+      
+      // Generate unique purchase tracker
+      const randomID = Math.floor(10000 + Math.random() * 90000);
+      const trackingNumber = `FC-${randomID}-USA`;
+      const orderDate = new Date().toLocaleDateString('es-ES', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      // Render order details onto the Confirmation Screen
+      document.getElementById("confirm-tracking-id").textContent = trackingNumber;
+      document.getElementById("confirm-user-name").textContent = state.user.name;
+      document.getElementById("confirm-date").textContent = orderDate;
+      document.getElementById("confirm-amount").textContent = orderTotalText;
+
+      // Clean up Cart State
+      state.cart = [];
+      updateCartState();
+      renderCart();
+
+      // Reset checkout details forms
+      document.getElementById("checkout-form").reset();
+      // Reset card mockup displays
+      cardDisplayNumber.textContent = "•••• •••• •••• ••••";
+      cardDisplayName.textContent = "TU NOMBRE AQUÍ";
+      cardDisplayExpiry.textContent = "MM/AA";
+      cardDisplayCvv.textContent = "•••";
+
+      // Redirect to Confirmation screen
+      goToSection("confirmation");
+      showToast("¡Pedido realizado con éxito!", "success");
+    }
+
+    /* ==========================================
+       11. PAGE INIT HANDLERS
+       ========================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      // 1. Load details from local storage
+      loadSavedSession();
+      loadSavedCart();
+
+      // 2. Render grids
+      renderProductGrid(PRODUCTS, "featured-products-container", 4); // Limit to 4 for Featured list on homepage
+      renderProductGrid(PRODUCTS, "catalog-products-container"); // Render all on catalog page
+
+      // 3. Render Cart panel details initially
+      renderCart();
+
+      // 4. Default section router
+      goToSection("home");
+    });
+  </script>
+</body>
+</html>
